@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monster Battle English</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background bubbles -->
+  <div class="bg-animation" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ==================== START SCREEN ==================== -->
+  <section id="start-screen" class="screen active">
+    <div class="start-content">
+      <div class="title-badge">⚔️ Adventure Awaits!</div>
+      <h1 class="game-title">
+        <span class="title-line">Monster</span>
+        <span class="title-line accent">Battle</span>
+        <span class="title-line">English</span>
+      </h1>
+      <p class="subtitle">Learn English words &amp; defeat cute monsters!</p>
+      <button id="play-btn" class="btn btn-play" type="button">
+        <span class="btn-icon">▶</span> Play
+      </button>
+      <div class="start-stats" id="start-stats">
+        <div class="stat-pill"><span>⭐</span> Level <strong id="saved-level">1</strong></div>
+        <div class="stat-pill"><span>🪙</span> <strong id="saved-coins">0</strong></div>
+        <div class="stat-pill"><span>✨</span> <strong id="saved-xp">0</strong> XP</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BATTLE SCREEN ==================== -->
+  <section id="battle-screen" class="screen">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="hud-label">Round</span>
+        <span id="round-num" class="hud-value">1</span>
+      </div>
+      <div class="hud-center">
+        <span class="level-badge" id="level-badge">Level 1 — Animals</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-label">Score</span>
+        <span id="score-num" class="hud-value">0</span>
+      </div>
+    </header>
+
+    <!-- XP Progress Bar -->
+    <div class="xp-bar-container">
+      <div class="xp-bar-label">
+        <span>✨ XP</span>
+        <span id="xp-text">0 / 100</span>
+      </div>
+      <div class="xp-bar-track">
+        <div id="xp-bar-fill" class="xp-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Combo Display -->
+    <div id="combo-display" class="combo-display hidden">
+      <span id="combo-count">0</span>x COMBO!
+    </div>
+
+    <!-- Battle Arena -->
+    <div class="arena">
+      <!-- Player Side -->
+      <div class="fighter player-side">
+        <div class="fighter-name" id="player-monster-name">Buddy</div>
+        <div class="hp-container">
+          <div class="hp-label">HP <span id="player-hp-text">100/100</span></div>
+          <div class="hp-bar-track">
+            <div id="player-hp-fill" class="hp-bar-fill player-hp"></div>
+          </div>
+        </div>
+        <div id="player-monster" class="monster-sprite player-monster" role="img" aria-label="Player monster">🐶</div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <!-- Enemy Side -->
+      <div class="fighter enemy-side">
+        <div class="fighter-name" id="enemy-name">Slime</div>
+        <div class="hp-container">
+          <div class="hp-label">HP <span id="enemy-hp-text">30/30</span></div>
+          <div class="hp-bar-track">
+            <div id="enemy-hp-fill" class="hp-bar-fill enemy-hp"></div>
+          </div>
+        </div>
+        <div id="enemy-monster" class="monster-sprite enemy-monster" role="img" aria-label="Enemy monster">🟢</div>
+      </div>
+    </div>
+
+    <!-- Floating damage container -->
+    <div id="damage-layer" class="damage-layer" aria-hidden="true"></div>
+
+    <!-- Question Panel -->
+    <div class="question-panel" id="question-panel">
+      <p class="question-text">Which word matches this image?</p>
+      <div id="question-emoji" class="question-emoji" aria-hidden="true">🍎</div>
+      <div id="options-grid" class="options-grid" role="group" aria-label="Answer options">
+        <!-- Options injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VICTORY OVERLAY ==================== -->
+  <div id="victory-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="overlay-card victory-card">
+      <div class="victory-stars">⭐ 🎉 ⭐</div>
+      <h2 id="victory-title" class="overlay-title">Victory!</h2>
+      <p class="overlay-sub">You defeated <strong id="victory-enemy-name">Slime</strong>!</p>
+      <div class="reward-row">
+        <div class="reward-item"><span>🪙</span><strong id="victory-coins">+10</strong></div>
+        <div class="reward-item"><span>✨</span><strong id="victory-xp">+25</strong></div>
+      </div>
+      <button id="next-monster-btn" class="btn btn-primary" type="button">Next Monster →</button>
+    </div>
+  </div>
+
+  <!-- ==================== DEFEAT OVERLAY ==================== -->
+  <div id="defeat-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="defeat-title">
+    <div class="overlay-card defeat-card">
+      <div class="defeat-icon">💫</div>
+      <h2 id="defeat-title" class="overlay-title">Oh no!</h2>
+      <p class="overlay-sub">Your monster needs more practice!</p>
+      <div class="final-score">Final Score: <strong id="defeat-score">0</strong></div>
+      <button id="play-again-btn" class="btn btn-primary" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ==================== ACHIEVEMENT POPUP ==================== -->
+  <div id="achievement-popup" class="achievement-popup hidden" role="status" aria-live="polite">
+    <span class="achievement-icon">🏆</span>
+    <div>
+      <div class="achievement-label">Achievement Unlocked!</div>
+      <div id="achievement-text" class="achievement-text">First Victory!</div>
+    </div>
+  </div>
+
+  <!-- ==================== UNLOCK POPUP ==================== -->
+  <div id="unlock-popup" class="unlock-popup hidden" role="status" aria-live="polite">
+    <span id="unlock-emoji" class="unlock-emoji">⚡</span>
+    <div>
+      <div class="unlock-label">New Monster Unlocked!</div>
+      <div id="unlock-name" class="unlock-name">Sparky</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
